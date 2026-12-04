@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 64% 12%;
+    --foreground: 0 0% 100%;
+    --card: 208 61% 16%;
+    --card-foreground: 0 0% 100%;
+    --popover: 208 61% 16%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 196 77% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 208 34% 30%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 208 61% 14%;
+    --muted-foreground: 213 27% 84%;
+    --accent: 196 77% 38%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 208 34% 22%;
+    --input: 208 34% 22%;
+    --ring: 196 77% 38%;
+    --radius: 0.625rem;
+    --font-heading: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --navy: 210 64% 12%;
+    --navy-deep: 210 64% 9%;
+    --blue: 208 61% 16%;
+    --slate: 208 34% 30%;
+    --cyan: 196 77% 38%;
+    --cyan-light: 189 75% 65%;
+    --success: 146 50% 36%;
+    --warning: 41 89% 61%;
+    --error: 0 62% 55%;
+    --offwhite: 210 27% 98%;
+    --datagrey: 213 27% 84%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  ::selection {
+    background-color: hsl(var(--cyan));
+    color: #ffffff;
+  }
+}
+
+@layer utilities {
+  .font-mono-coord {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gis-grid-bg {
+    background-image:
+      linear-gradient(to right, hsl(208 34% 22% / 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(208 34% 22% / 0.35) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .gis-grid-fine {
+    background-image:
+      linear-gradient(to right, hsl(196 77% 60% / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(196 77% 60% / 0.08) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  .scanline {
+    background: linear-gradient(90deg, transparent, hsl(189 75% 65% / 0.6), transparent);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 24px hsl(196 77% 38% / 0.45);
+  }
+}
+
+@keyframes scanmove {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes pulse-ring {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes drift {
+  0% { transform: scale(1.05) translate(0, 0); }
+  50% { transform: scale(1.12) translate(-1%, -1%); }
+  100% { transform: scale(1.05) translate(0, 0); }
+}
+
+.animate-drift { animation: drift 30s ease-in-out infinite; }
+.animate-pulse-ring { animation: pulse-ring 2.4s ease-in-out infinite; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: hsl(210 64% 9%); }
+::-webkit-scrollbar-thumb { background: hsl(208 34% 30%); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(196 77% 38%); }
